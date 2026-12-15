@@ -3,111 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Gym | UTSA Department of Mathematics</title>
+<title>Math Gym Hours and Sessions | UTSA Department of Mathematics</title>
 <style>
-  :root { --navy: #0c2340; --orange: #f15a22; --gray: #f3f4f6; --line: #d5d8dd; --text: #1f2937; }
+  :root { --navy: #002147; --navy2: #003b73; --orange: #f15a22; --peach: #ffd9c2; --text: #1b1b1b; --line: #e2e2e2; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.5; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px 24px 16px; }
-  .hero { background: var(--navy); color: #fff; border-bottom: 6px solid var(--orange); padding: 24px 24px 20px 24px; border-radius: 0 0 10px 10px; }
-  .hero h1 { margin: 0 0 6px 0; font-size: 2rem; }
-  .hero p { margin: 0; font-size: 1.1rem; }
-  .updated { font-size: 0.9rem; color: #4b5563; margin: 10px 0 0 0; text-align: right; }
-  h2 { color: var(--navy); border-left: 6px solid var(--orange); padding-left: 10px; margin: 28px 0 12px 0; font-size: 1.4rem; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: #fff; line-height: 1.5; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 4px 12px 16px 4px; }
+  .banner { padding: 16px 20px; border-radius: 12px; background-image: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); text-align: center; border: 2px solid var(--navy); }
+  .banner h1 { margin: 0 0 4px 0; color: #fff; font-size: 1.6rem; }
+  .banner p { margin: 0; color: var(--peach); }
+  .updated { margin: 8px 0 16px 0; font-size: 0.9rem; color: #4b5563; text-align: right; }
+  .block { margin: 0 0 22px 0; padding: 14px; background: #fff; border: 3px solid var(--navy); border-radius: 22px; box-shadow: 8px 8px 0 var(--navy); }
+  .pill { display: block; margin: 0 0 10px 0; padding: 12px 18px; border-radius: 999px; background-image: linear-gradient(var(--navy2) 0%, var(--navy) 100%); color: #fff; font-size: 1.15rem; border: 2px solid var(--navy); }
+  .inner { padding: 14px 16px; border: 2px solid var(--orange); border-radius: 12px; }
+  .inner p { margin: 0 0 12px 0; }
   .cards { display: flex; flex-wrap: wrap; gap: 14px; }
-  .card { flex: 1 1 260px; background: var(--gray); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .card h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 1.1rem; }
+  .card { flex: 1 1 220px; border-width: 5px 1px 1px 1px; border-style: solid; border-color: var(--navy) var(--line) var(--line) var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 1rem; }
   .card p { margin: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px 0; }
-  caption { text-align: left; font-weight: bold; color: var(--navy); padding: 4px 0 8px 0; }
+  .virtual { padding: 18px; border: 2px solid var(--orange); border-radius: 12px; background: var(--navy); color: #fff; text-align: center; }
+  .virtual p { margin: 0 0 10px 0; }
+  .virtual p:last-child { margin: 0; }
+  .virtual a { color: var(--peach); font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: bold; color: var(--navy); padding: 0 0 8px 0; }
   th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
   thead th { background: var(--navy); color: #fff; }
-  tbody th { background: var(--gray); }
-  .note { font-size: 0.95rem; color: #4b5563; }
-  ul.courses { columns: 2 240px; margin: 0; padding-left: 20px; }
-  a { color: #0b5cad; }
-  .alert { background: #fff4ee; border: 1px solid var(--orange); border-left: 6px solid var(--orange); border-radius: 8px; padding: 12px 14px; margin-top: 16px; }
+  tbody th { background: #f7f9fb; color: var(--navy); }
+  td.none { color: #6b7280; }
+  .tablewrap { overflow-x: auto; }
+  .alert { margin: 0 0 18px 0; padding: 12px 16px; border-radius: 8px; background: #fff4ec; border-left: 6px solid var(--orange); }
   .alert[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="hero">
-    <h1>Math Gym</h1>
-    <p>Free math support from UTSA math majors and minors, in a lab built for WeBWorK.</p>
-  </header>
+  <div class="banner">
+    <!-- EDIT: semester name -->
+    <h1>Math Gym Hours and Sessions</h1>
+    <p>Spring 2027</p>
+  </div>
   <!-- EDIT: change this date every time you push an update -->
   <p class="updated">Last updated: December 14, 2026</p>
 
-  <!-- EDIT: use this box for closures or announcements. Remove the word hidden to show it. -->
+  <!-- EDIT: closures or announcements. Remove the word hidden to show this box, add it back to hide it. -->
   <div class="alert" role="status" hidden>
-    <strong>Announcement:</strong> The Math Gym is closed this week. Regular hours resume Monday.
+    <strong style="color: #002147;">Announcement:</strong> The Math Gym is closed this week. Regular hours resume Monday.
   </div>
 
-  <h2>Where and When</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Location</h3>
-      <p>Main Building (MB) 0.414</p>
+  <section class="block" aria-labelledby="walkin">
+    <h2 class="pill" id="walkin">Individual Workout Sessions (Walk In Hours)</h2>
+    <div class="inner">
+      <p>These hours are open for any student to walk in and get help with WeBWorK problems or other questions about their course material. Students are encouraged to use this as a space to work on their homework together, with Undergraduate Teaching Assistants (UTA) and Graduate Teaching Assistants (GTA) available to help. Computers are available to access WeBWorK assignments.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Weekly Hours</h3>
+          <!-- EDIT: walk in hours -->
+          <p>Monday through Thursday: 9am to 5pm<br>Friday: 9am to 3pm</p>
+        </div>
+        <div class="card">
+          <h3>Always Supported</h3>
+          <!-- EDIT: courses always supported -->
+          <p>MAT 1093 (Pre Calculus)<br>MAT 1213 (Calculus I)<br>MAT 1223 (Calculus II)</p>
+        </div>
+        <div class="card">
+          <h3>Supported as Available</h3>
+          <!-- EDIT: courses supported as available -->
+          <p>MAT 1133, MAT 1193, MAT 1313, MAT 2213, MAT 2233, MAT 2253, MAT 3613</p>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Semester</h3>
-      <!-- EDIT: dates the Math Gym opens and closes this term -->
-      <p>Spring 2027: opens [date], closes [date]</p>
+  </section>
+
+  <section class="block" aria-labelledby="virtual">
+    <h2 class="pill" id="virtual">Virtual Math Gym (Online Drop In Hours)</h2>
+    <div class="virtual">
+      <!-- EDIT: online hours and Zoom link -->
+      <p>TA support is also available online Monday through Thursday from 6pm to 9pm and Saturday from 10am to 3pm.</p>
+      <p><a href="https://utsa.zoom.us/j/92187423596" target="_blank" rel="noopener">Join the Virtual Math Gym on Zoom (opens in a new tab)</a></p>
     </div>
-    <div class="card">
-      <h3>Questions?</h3>
-      <!-- EDIT: contact email -->
-      <p>Email <a href="mailto:[email]@utsa.edu">[email]@utsa.edu</a></p>
+  </section>
+
+  <section class="block" aria-labelledby="si">
+    <h2 class="pill" id="si">Targeted Workout Sessions (SI Sessions)</h2>
+    <div class="inner">
+      <p>Targeted Workout Sessions are available during the Fall and Spring semesters. All sessions take place in MB 0.414.</p>
+      <div class="tablewrap">
+        <!-- EDIT: one row per course. Write No session for days without one. -->
+        <table>
+          <caption>Weekly SI session times by course</caption>
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col">Monday</th><th scope="col">Tuesday</th><th scope="col">Wednesday</th><th scope="col">Thursday</th><th scope="col">Friday</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pre Calculus (MAT 1093)</th><td>4pm to 5pm</td><td>10am to 11am</td><td>3pm to 4pm</td><td>1pm to 2pm</td><td>9am to 10am</td></tr>
+            <tr><th scope="row">Calculus I (MAT 1213)</th><td>3pm to 4pm</td><td>1pm to 2pm</td><td>12pm to 1pm</td><td>9am to 10am</td><td>10am to 11am</td></tr>
+            <tr><th scope="row">Calculus II (MAT 1223)</th><td>1pm to 2pm</td><td>11am to 12pm</td><td>11am to 12pm</td><td>12pm to 1pm</td><td>11am to 12pm</td></tr>
+            <tr><th scope="row">Calculus for Business (MAT 1133)</th><td>11am to 12pm</td><td>2pm to 3pm</td><td class="none">No session</td><td class="none">No session</td><td class="none">No session</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
-
-  <h2>Open Lab Hours</h2>
-  <p>Drop in any time during open lab hours to work on WeBWorK with help nearby.</p>
-  <!-- EDIT: one row per day -->
-  <table>
-    <caption>Open WeBWorK lab hours</caption>
-    <thead>
-      <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">Monday</th><td>[start] to [end]</td></tr>
-      <tr><th scope="row">Tuesday</th><td>[start] to [end]</td></tr>
-      <tr><th scope="row">Wednesday</th><td>[start] to [end]</td></tr>
-      <tr><th scope="row">Thursday</th><td>[start] to [end]</td></tr>
-      <tr><th scope="row">Friday</th><td>[start] to [end]</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Supplemental Instruction (SI) Sessions</h2>
-  <p>Each week, peer leaders run targeted SI sessions for specific courses. Find your course below.</p>
-  <!-- EDIT: one row per session -->
-  <table>
-    <caption>Weekly SI sessions by course</caption>
-    <thead>
-      <tr><th scope="col">Course</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Peer Leader</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">Precalculus</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-      <tr><th scope="row">Calculus I</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-      <tr><th scope="row">Calculus II</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-      <tr><th scope="row">Calculus III</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-      <tr><th scope="row">Applied Linear Algebra</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-      <tr><th scope="row">Calculus for Business</th><td>[day]</td><td>[time]</td><td>[name]</td></tr>
-    </tbody>
-  </table>
-
-  <h2>What to Bring</h2>
-  <div class="cards">
-    <div class="card"><h3>Your WeBWorK</h3><p>Know which problem set and problems you want to work on.</p></div>
-    <div class="card"><h3>Your Notes</h3><p>Class notes and examples help a peer leader see how your instructor approaches a topic.</p></div>
-    <div class="card"><h3>Your Questions</h3><p>Come with what you tried so far, even if it did not work. That is the best place to start.</p></div>
-  </div>
-
-  <h2>More Tutoring at UTSA</h2>
-  <p>Need help outside Math Gym hours? Student Success Tutoring Services offers free drop in and appointment tutoring for many math courses.</p>
-  <p><a href="https://www.utsa.edu/studentsuccess/tutoring/" target="_blank" rel="noopener">Student Success Tutoring Services (opens in a new tab)</a></p>
+  </section>
 
 </div>
 
