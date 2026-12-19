@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARS Review Sessions</title>
+<style>
+  body { margin: 0; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #2d3b45; background: #fff; line-height: 1.5; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  h1 { background: #0c2340; color: #fff; padding: 14px 18px; border-left: 8px solid #f15a22; margin: 0 0 16px; font-size: 1.6em; }
+  h2 { color: #0c2340; border-bottom: 3px solid #f15a22; padding-bottom: 4px; margin-top: 28px; }
+  .note { background: #fff4ee; border: 2px solid #f15a22; border-radius: 6px; padding: 12px 16px; margin: 12px 0; }
+  .note strong { color: #0c2340; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+  th { background: #0c2340; color: #fff; text-align: left; padding: 8px 10px; }
+  td { border-bottom: 1px solid #c7cdd1; padding: 8px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f5f5; }
+  .btn { display: inline-block; background: #0c2340; color: #fff !important; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; margin: 6px 8px 6px 0; }
+  .btn:hover, .btn:focus { background: #f15a22; }
+  .muted { color: #5b6770; font-size: 0.9em; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    td { border: none; padding: 2px 10px; }
+    tr { border-bottom: 1px solid #c7cdd1; padding: 8px 0; }
+    td::before { content: attr(data-label) ": "; font-weight: bold; color: #0c2340; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1 id="title">STARS Review Sessions</h1>
+
+<!-- ============================================================
+  EDIT HERE: one block per course.
+  The key (for example "1073") must match the ?course= value in the
+  Canvas embed code for that course.
+  To show an announcement, type it between the quotes.
+  To hide it, leave the quotes empty: announcement: ""
+============================================================= -->
+<script>
+var LAST_UPDATED = "December 16, 2026";
+
+var COURSES = {
+  "1073": {
+    name: "MAT 1073 Algebra for Scientists and Engineers",
+    leader: "[STARS leader name]",
+    announcement: "",
+    sessions: [
+      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" },
+      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    ]
+  },
+  "1053": {
+    name: "MAT 1053 [Course title]",
+    leader: "[STARS leader name]",
+    announcement: "",
+    sessions: [
+      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    ]
+  },
+  "1023": {
+    name: "MAT 1023 College Algebra with Applications",
+    leader: "[STARS leader name]",
+    announcement: "",
+    sessions: [
+      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    ]
+  }
+};
+</script>
+<!-- ======================= END OF EDIT AREA ======================= -->
+
+<div id="announce" class="note" hidden></div>
+
+<p>STARS (Synergistic Targeted Academic Review Sessions) are free, peer led review sessions run by UTSA Student Success. Your STARS leader attends class, works with your instructor, and holds weekly group sessions on the topics students find hardest. No appointment is needed. Just show up with your notes and questions.</p>
+
+<section id="course-box" hidden>
+  <h2 id="course-heading">Your STARS Sessions</h2>
+  <p id="leader-line"></p>
+  <table>
+    <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Location</th></tr></thead>
+    <tbody id="session-rows"></tbody>
+  </table>
+  <p class="muted">Sessions can change during the semester. The Student Success schedule below always has the most current times.</p>
+</section>
+
+<section id="no-course" hidden>
+  <h2>Find Your Session</h2>
+  <p>Use the Student Success schedule below to find STARS session times for your course.</p>
+</section>
+
+<h2>Official STARS Information</h2>
+<p>
+  <a class="btn" href="https://www.utsa.edu/studentsuccess/academic-support/schedule.html" target="_blank" rel="noopener">SI and STARS Session Schedule (opens in a new tab)</a>
+  <a class="btn" href="https://www.utsa.edu/studentsuccess/academic-support/index.html" target="_blank" rel="noopener">Academic Support by Course (opens in a new tab)</a>
+</p>
+
+<h2>Other Free Help</h2>
+<p>STARS works best alongside your instructor's office hours. For help between STARS sessions, Brainfuse offers free online tutoring through Canvas.</p>
+
+<p class="muted">Last updated: <span id="updated"></span></p>
+
+</div>
+
+<script>
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  var params = new URLSearchParams(window.location.search);
+  var key = (params.get("course") || "").replace(/\D/g, "");
+  var c = COURSES[key];
+
+  document.getElementById("updated").textContent = LAST_UPDATED;
+
+  if (c) {
+    document.getElementById("title").textContent = "STARS Review Sessions: " + c.name;
+    document.title = "STARS: " + c.name;
+    document.getElementById("course-heading").textContent = "Your " + c.name.split(" ").slice(0, 2).join(" ") + " STARS Sessions";
+    document.getElementById("leader-line").innerHTML = "<strong>STARS leader:</strong> " + esc(c.leader);
+    var rows = "";
+    c.sessions.forEach(function (s) {
+      rows += '<tr><td data-label="Day">' + esc(s.day) + '</td><td data-label="Time">' + esc(s.time) +
+              '</td><td data-label="Location">' + esc(s.room) + "</td></tr>";
+    });
+    document.getElementById("session-rows").innerHTML = rows;
+    document.getElementById("course-box").hidden = false;
+    if (c.announcement) {
+      var a = document.getElementById("announce");
+      a.innerHTML = "<strong>Announcement:</strong> " + esc(c.announcement);
+      a.hidden = false;
+    }
+  } else {
+    document.getElementById("no-course").hidden = false;
+  }
+
+  // Asks Canvas to fit the frame to this page. If Canvas ignores it, the frame keeps its set height.
+  function send() {
+    var h = document.documentElement.scrollHeight;
+    try { window.parent.postMessage(JSON.stringify({ subject: "lti.frameResize", height: h }), "*"); } catch (e) {}
+  }
+  window.addEventListener("load", send);
+  window.addEventListener("resize", send);
+})();
+</script>
+</body>
+</html>
