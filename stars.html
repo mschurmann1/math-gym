@@ -17,6 +17,8 @@
   tr:nth-child(even) td { background: #f5f5f5; }
   .btn { display: inline-block; background: #0c2340; color: #fff !important; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; margin: 6px 8px 6px 0; }
   .btn:hover, .btn:focus { background: #f15a22; }
+  .leader { border: 1px solid #c7cdd1; border-top: 5px solid #0c2340; border-radius: 6px; padding: 4px 16px 12px; margin: 14px 0; }
+  .leader h3 { color: #0c2340; margin: 10px 0 4px; }
   .muted { color: #5b6770; font-size: 0.9em; }
   [hidden] { display: none !important; }
   @media (max-width: 600px) {
@@ -37,36 +39,62 @@
   EDIT HERE: one block per course.
   The key (for example "1073") must match the ?course= value in the
   Canvas embed code for that course.
+
+  Each course has a list of STARS leaders. Each leader gets their own
+  box on the page with their name and session table.
+    To add a leader: copy one whole { name: ... sessions: [...] } block,
+    put a comma between blocks, and edit the copy.
+    To remove a leader: delete their whole block and the comma before it.
+    To add a session: copy one { day, time, room } line.
+
   To show an announcement, type it between the quotes.
   To hide it, leave the quotes empty: announcement: ""
 ============================================================= -->
 <script>
-var LAST_UPDATED = "December 16, 2026";
+var LAST_UPDATED = "December 19, 2026";
 
 var COURSES = {
   "1073": {
     name: "MAT 1073 Algebra for Scientists and Engineers",
-    leader: "[STARS leader name]",
     announcement: "",
-    sessions: [
-      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" },
-      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    leaders: [
+      {
+        name: "[First STARS leader name]",
+        sessions: [
+          { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" },
+          { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+        ]
+      },
+      {
+        name: "[Second STARS leader name]",
+        sessions: [
+          { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+        ]
+      }
     ]
   },
   "1053": {
-    name: "MAT 1053 Mathematics for Business",
-    leader: "[STARS leader name]",
+    name: "MAT 1053 [Course title]",
     announcement: "",
-    sessions: [
-      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    leaders: [
+      {
+        name: "[STARS leader name]",
+        sessions: [
+          { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+        ]
+      }
     ]
   },
   "1023": {
     name: "MAT 1023 College Algebra with Applications",
-    leader: "[STARS leader name]",
     announcement: "",
-    sessions: [
-      { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+    leaders: [
+      {
+        name: "[STARS leader name]",
+        sessions: [
+          { day: "[Day]", time: "[Start time to end time]", room: "[Building and room]" }
+        ]
+      }
     ]
   }
 };
@@ -79,11 +107,8 @@ var COURSES = {
 
 <section id="course-box" hidden>
   <h2 id="course-heading">Your STARS Sessions</h2>
-  <p id="leader-line"></p>
-  <table>
-    <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Location</th></tr></thead>
-    <tbody id="session-rows"></tbody>
-  </table>
+  <p id="choose-line" hidden>Your course has more than one STARS leader. You are welcome at any of these sessions.</p>
+  <div id="leader-boxes"></div>
   <p class="muted">Sessions can change during the semester. The Student Success schedule below always has the most current times.</p>
 </section>
 
@@ -122,13 +147,20 @@ var COURSES = {
     document.getElementById("title").textContent = "STARS Review Sessions: " + c.name;
     document.title = "STARS: " + c.name;
     document.getElementById("course-heading").textContent = "Your " + c.name.split(" ").slice(0, 2).join(" ") + " STARS Sessions";
-    document.getElementById("leader-line").innerHTML = "<strong>STARS leader:</strong> " + esc(c.leader);
-    var rows = "";
-    c.sessions.forEach(function (s) {
-      rows += '<tr><td data-label="Day">' + esc(s.day) + '</td><td data-label="Time">' + esc(s.time) +
-              '</td><td data-label="Location">' + esc(s.room) + "</td></tr>";
+    var leaders = c.leaders || [];
+    var html = "";
+    leaders.forEach(function (L) {
+      var rows = "";
+      (L.sessions || []).forEach(function (x) {
+        rows += '<tr><td data-label="Day">' + esc(x.day) + '</td><td data-label="Time">' + esc(x.time) +
+                '</td><td data-label="Location">' + esc(x.room) + "</td></tr>";
+      });
+      html += '<div class="leader"><h3>STARS leader: ' + esc(L.name) + '</h3>' +
+              '<table><thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Location</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody></table></div>';
     });
-    document.getElementById("session-rows").innerHTML = rows;
+    document.getElementById("leader-boxes").innerHTML = html;
+    document.getElementById("choose-line").hidden = leaders.length < 2;
     document.getElementById("course-box").hidden = false;
     if (c.announcement) {
       var a = document.getElementById("announce");
